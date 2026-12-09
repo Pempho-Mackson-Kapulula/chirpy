@@ -58,6 +58,9 @@ func main() {
 	mux.HandleFunc("GET /admin/metrics", apiCfg.HandleMetrics)
 	mux.HandleFunc("POST /admin/reset", apiCfg.HandleResetUsers)
 
+	// Webhooks
+	mux.HandleFunc("POST /api/polka/webhooks", apiCfg.HandlePolkaRequests)
+
 	srv := &http.Server{
 		Addr:    ":" + cfg.Port,
 		Handler: mux,
