@@ -6,6 +6,7 @@ import (
 	"errors"
 	"net/http"
 
+	"github.com/Pempho-Mackson-Kapulula/chirpy/internal/auth"
 	"github.com/google/uuid"
 )
 
@@ -17,10 +18,21 @@ func (cfg *Config) HandlePolkaRequests(w http.ResponseWriter, r *http.Request) {
 		} `json:"data"`
 	}
 
-	//decode request email
+	//API Key validation
+	apiKey, err := auth.GetAPIKey(r.Header)
+	if err != nil {
+		respondWithError(w, http.StatusUnauthorized, "something went wrong, couldn't get api key")
+		return
+	}
+
+	if apiKey != cfg.PolkaKey {
+		respondWithError(w, http.StatusUnauthorized, "invalid api kei")
+		return
+	}
+	//decode request
 	decoder := json.NewDecoder(r.Body)
 	params := Parameters{}
-	err := decoder.Decode(&params)
+	err = decoder.Decode(&params)
 	if err != nil {
 		respondWithError(w, http.StatusBadRequest, "Something went wrong")
 		return

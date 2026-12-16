@@ -11,4 +11,5 @@ type Config struct {
 	DB             *database.Queries
 	Platform       string
 	Secret         string
+	PolkaKey       string
 }

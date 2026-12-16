@@ -34,6 +34,7 @@ func main() {
 		DB:       database.New(dbConn),
 		Platform: cfg.Platform,
 		Secret:   cfg.Secret,
+		PolkaKey: cfg.PolkaKey,
 	}
 
 	mux := http.NewServeMux()

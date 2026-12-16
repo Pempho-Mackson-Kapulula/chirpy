@@ -111,3 +111,21 @@ func MakeRefreshToken() string {
 
 	return encodedTokenString
 }
+
+func GetAPIKey(headers http.Header) (string, error) {
+
+	key := headers.Get("Authorization")
+
+	if !strings.HasPrefix(key, "ApiKey") {
+		return "", errors.New("Invalid authorization header")
+	}
+
+	key = strings.TrimPrefix(key, "ApiKey")
+	key = strings.TrimSpace(key)
+
+	if key == "" {
+		return "", errors.New("empty api key")
+	}
+
+	return key, nil
+}

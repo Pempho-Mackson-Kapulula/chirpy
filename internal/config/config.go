@@ -7,6 +7,7 @@ type EnvConfig struct {
 	Platform string
 	Port     string
 	Secret   string
+	PolkaKey string
 }
 
 func Load() EnvConfig {
@@ -20,5 +21,6 @@ func Load() EnvConfig {
 		Platform: os.Getenv("PLATFORM"),
 		Port:     port,
 		Secret:   os.Getenv("SECRET"),
+		PolkaKey: os.Getenv("POLKA_KEY"),
 	}
 }
